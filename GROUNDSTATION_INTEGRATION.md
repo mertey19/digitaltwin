@@ -27,7 +27,7 @@ buildings.json + trees.json     ──►   SimurghSiteImporter.cs (Mapbox GeoTo
 ## 1) Veriyi StreamingAssets'e kopyala (bir kez)
 
 ```powershell
-python groundstation_bridge.py --copy-to "C:/Users/mert/Downloads/groundstation-main/groundstation-main/Assets/StreamingAssets"
+python groundstation_bridge.py --copy-to "../groundstation/Assets/StreamingAssets"
 ```
 
 Bu, `data_real/` içindeki `orthomosaic.jpg, buildings.json, trees.json, site_meta.json,

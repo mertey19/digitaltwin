@@ -1,22 +1,8 @@
-# Dijital İkiz — Buradan Başlayın
+# Dijital İkiz — Yerel önizleme
 
-`ERR_CONNECTION_REFUSED` hatası, bilgisayarınızda **hiçbir programın 8000 veya 8765 portunda dinlemediği** anlamına gelir. Tarayıcı doğru; sunucu **sizin makinenizde çalışmıyor**.
+Proje kökünde `serve.py`, `twin.html` ve `start.bat` dosyaları bulunur. Komutları bu klasörde çalıştırın.
 
-Cursor veya başka bir ortamda arka planda başlatılan sunucular **sizin Windows oturumunuza ve tarayıcınıza ulaşmayabilir**. Sunucuyu **kendi bilgisayarınızda** başlatmanız gerekir.
-
----
-
-## 3 adımda çalıştırma
-
-### 1) Proje klasörünü açın
-
-Bu dosyanın bulunduğu klasör proje köküdür. Aynı klasörde şunlar olmalı: `serve.py`, `twin.html`, `start.bat`.
-
-Örnek yol (sizde farklı olabilir):
-
-`C:\Users\mert\Downloads\digital-twin-main\digital-twin-main`
-
-### 2) Sunucuyu başlatın (bir yöntem seçin)
+## Sunucuyu başlatma
 
 **A — Çift tık (en kolay)**  
 `start.bat` dosyasına çift tıklayın.
@@ -24,19 +10,17 @@ Bu dosyanın bulunduğu klasör proje köküdür. Aynı klasörde şunlar olmal�
 **B — PowerShell**
 
 ```powershell
-cd "BU_KLASORUN_TAM_YOLU"
 .\start.ps1
 ```
 
 **C — Komut satırı**
 
 ```powershell
-cd "BU_KLASORUN_TAM_YOLU"
 python -m pip install -r requirements.txt
 python serve.py
 ```
 
-### 3) Tarayıcıda açın
+## Tarayıcıda açın
 
 Terminalde şuna benzer satırlar görünene kadar bekleyin:
 

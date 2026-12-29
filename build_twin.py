@@ -1,10 +1,10 @@
 import os, json, base64, math
 import numpy as np
 
-scratch = r"C:\Users\SAMET\.gemini\antigravity\scratch"
+project_dir = os.path.dirname(os.path.abspath(__file__))
 
 # ─── Scene istatistikleri ─────────────────────────────────────────────────────
-with open(os.path.join(scratch, "scene_data.json")) as f:
+with open(os.path.join(project_dir, "scene_data.json")) as f:
     scene_data = json.load(f)
 
 avg_green    = round(sum(d["green_ratio"]    for d in scene_data) / len(scene_data) * 100, 1)
@@ -13,7 +13,7 @@ avg_soil     = round(sum(d["soil_ratio"]     for d in scene_data) / len(scene_da
 avg_edges    = round(sum(d["edge_density"]   for d in scene_data) / len(scene_data) * 100, 1)
 n_images     = len(scene_data)
 
-with open(os.path.join(scratch, "mosaic_meta.json")) as f:
+with open(os.path.join(project_dir, "mosaic_meta.json")) as f:
     meta = json.load(f)
 
 # ─── Görselleri Base64'e dönüştür (CORS sorunu olmadan çalışır) ───────────────
@@ -22,11 +22,15 @@ def to_b64(path):
         return base64.b64encode(f.read()).decode("ascii")
 
 print("Orthomosaic Base64 donusturuluyor...")
-ortho_b64 = to_b64(os.path.join(scratch, "orthomosaic.jpg"))
+mosaic_name = os.path.basename(meta.get("orthomosaic") or "mosaic.jpg")
+mosaic_path = os.path.join(project_dir, mosaic_name)
+if not os.path.isfile(mosaic_path):
+    mosaic_path = os.path.join(project_dir, "mosaic.jpg")
+ortho_b64 = to_b64(mosaic_path)
 print(f"  Boyut: {len(ortho_b64)//1024} KB")
 
 print("Heightmap Base64 donusturuluyor...")
-hm_b64 = to_b64(os.path.join(scratch, "heightmap.jpg"))
+hm_b64 = to_b64(os.path.join(project_dir, "heightmap.jpg"))
 print(f"  Boyut: {len(hm_b64)//1024} KB")
 
 # ─── HTML ─────────────────────────────────────────────────────────────────────
@@ -393,7 +397,7 @@ window.addEventListener('DOMContentLoaded', () => {{
 </body>
 </html>"""
 
-out = r"C:\Users\SAMET\.gemini\antigravity\scratch\digital_twin.html"
+out = os.path.join(project_dir, "digital_twin.html")
 with open(out, "w", encoding="utf-8") as f:
     f.write(html)
 

@@ -10,24 +10,11 @@ canlı telemetri simülasyonu, alarm paneli, ölçüm araçları ve tam Türkçe
 
 ---
 
-## Ekran Görüntüleri
+## Yerel sunucuyu başlatma
 
-> Placeholder — kendi ekran görüntülerinizi `docs/screenshots/` altına ekleyin.
-
-| Görünüm | Açıklama |
-|---------|----------|
-| `docs/screenshots/twin-dashboard.png` | Ana dashboard + telemetri paneli |
-| `docs/screenshots/twin-3d-night.png` | Gece modu + emissive binalar |
-| `docs/screenshots/twin-flight-path.png` | Drone uçuş yolu + ısı haritası |
-| `docs/screenshots/twin-analytics.png` | Analitik tablo + sparkline |
-
----
-
-## ⭐ TEK KOMUTLA BAŞLAT (önerilen)
+Proje kökünde şu komutları çalıştırın.
 
 ```powershell
-cd C:\Users\mert\Downloads\digital-twin-main\digital-twin-main
-
 # Bağımlılıklar (bir kez)
 python -m pip install -r requirements.txt
 

@@ -4,10 +4,12 @@ import json
 import os
 from pathlib import Path
 
-images_dir = r"C:\Users\SAMET\.gemini\antigravity\scratch\images2"
-output_dir = r"C:\Users\SAMET\.gemini\antigravity\scratch"
+output_dir = Path(__file__).resolve().parent
+images_dir = output_dir / "images2"
+if not images_dir.is_dir():
+    raise SystemExit("Run scan_images.py before analyzing photos.")
 
-image_files = sorted([f for f in os.listdir(images_dir) if f.endswith('.JPG')])
+image_files = sorted([f for f in os.listdir(images_dir) if Path(f).suffix.lower() in {'.jpg', '.jpeg', '.png', '.bmp', '.webp', '.tif', '.tiff'}])
 print(f"Analyzing {len(image_files)} images...")
 
 # We'll extract color palette and basic scene info from each image
@@ -80,6 +82,9 @@ for i, fname in enumerate(image_files):
     print(f"  {fname}: green={green_ratio:.2%}, concrete={concrete_ratio:.2%}, soil={soil_ratio:.2%}, edges={edge_density:.2%}")
 
 # Save scene data
+if not scene_data:
+    raise SystemExit("No readable photos found in images2.")
+
 with open(os.path.join(output_dir, "scene_data.json"), "w") as f:
     json.dump(scene_data, f, indent=2)
 
